@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-11T05:47:28+00:00",
-  "row_count": 87,
-  "next_match": "2026-12-12T12:00:00+00:00",
+  "generated_at": "2026-12-12T05:15:23+00:00",
+  "row_count": 217,
+  "next_match": "2026-12-12T10:30:00+00:00",
   "sources": {
-    "openfootball": 87
+    "football-data": 166,
+    "openfootball": 51
   },
-  "with_odds": 76
+  "with_odds": 202
 }
