@@ -222,6 +222,8 @@ def render_predictions():
     st.header(" This Weekend's Predictions")
     
     preds_df, metrics_df = load_data()
+    if not preds_df.empty and 'Date' in preds_df.columns:
+        preds_df = preds_df.sort_values('Date')
 
     pending_df = load_pending_fixtures()
     if not pending_df.empty and 'Has_Odds' in pending_df.columns:
@@ -239,17 +241,22 @@ def render_predictions():
     if 'Generated_At' in preds_df.columns:
         generated = pd.to_datetime(preds_df['Generated_At'].iloc[0], errors='coerce', utc=True)
         if pd.notna(generated):
-            age_days = (pd.Timestamp.now(tz='UTC') - generated).days
-            source = preds_df['Fixture_Source'].iloc[0] if 'Fixture_Source' in preds_df.columns else 'unknown'
-            if age_days >= 3:
+            age_hours = (pd.Timestamp.now(tz='UTC') - generated).total_seconds() / 3600
+            if 'Fixture_Source' in preds_df.columns:
+                counts = preds_df['Fixture_Source'].value_counts()
+                source = ', '.join(f"{name} {count}" for name, count in counts.items())
+            else:
+                source = 'unknown'
+            if age_hours >= 30:
                 st.warning(
-                    f"⚠ Predictions were generated {age_days} days ago "
-                    f"({generated:%Y-%m-%d %H:%M} UTC, source: {source}). "
-                    "They may not reflect the latest fixtures or form."
+                    f"⚠ Predictions were generated {age_hours / 24:.1f} days ago "
+                    f"({generated:%Y-%m-%d %H:%M} UTC, sources: {source}). "
+                    "They may not reflect the latest fixtures or form — check "
+                    "`logs/pipeline.log` if the daily run did not update them."
                 )
             else:
                 st.caption(
-                    f"Generated {generated:%Y-%m-%d %H:%M} UTC · source: {source} · "
+                    f"Generated {generated:%Y-%m-%d %H:%M} UTC · sources: {source} · "
                     f"{len(preds_df)} fixtures"
                 )
     else:

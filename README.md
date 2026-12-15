@@ -119,6 +119,7 @@ Per-matchday results are appended to `logs/backtest_log.csv`.
 | `logs/prediction_log.csv` | Historical predictions. |
 | `logs/backtest_log.csv` | Walk-forward backtest results. |
 | `logs/odds_api_usage.csv` | Odds API credits remaining per request. |
+| `logs/pipeline.log` | Rotating run log (console + file); check here when a scheduled run fails. |
 
 ---
 
@@ -129,6 +130,14 @@ Per-matchday results are appended to `logs/backtest_log.csv`.
 - **Empty fixture fetches never overwrite good data.** If every source returns
   nothing (international break, feed outage), the last good
   `fixtures.parquet` is kept.
+- **Failed scheduled runs leave a traceback.** Every run logs to
+  `logs/pipeline.log` (rotated at 2 MB × 3), and the entry points log unhandled
+  exceptions there before exiting non-zero — Task Scheduler discards the
+  console, which previously made a failed 07:30 run invisible.
+- **Transient network failures don't corrupt the data.** CSV downloads retry
+  up to 3 times with limited concurrency; a partial in-progress season is never
+  cached over the last complete copy; and the paid Odds API is only called
+  after the free schedule sources have returned.
 - **Team names are normalised, never guessed.** Unknown names are dropped with a
   warning listing exactly what needs adding to
   `data/reference/team_aliases.csv`.

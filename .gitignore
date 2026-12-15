@@ -24,3 +24,6 @@ note.txt
 !app/
 !data/
 !logs/
+
+# 5. RUNTIME DIAGNOSTICS (rotated; keep the repo small)
+logs/pipeline.log*
