@@ -18,8 +18,8 @@ The app has four views:
   fixtures with complete odds, plus a head-to-head radar chart comparing the
   two teams. Fixtures missing any odds are listed separately under
   "Odds pending" instead of being predicted.
-- **Classifier Performance** — validation accuracy, log loss and goal error
-  tracked across training runs.
+- **Classifier Performance** — out-of-sample accuracy, log loss and goal error
+  broken down by season, matchweek and league.
 
 ## How it works
 

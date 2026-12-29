@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-29T13:46:24+00:00",
+  "model": "SimpleMatchPredictor",
+  "n_estimators": 300,
+  "min_samples_leaf": 20,
+  "history_seasons": [
+    "2022/23"
+  ],
+  "seasons": {
+    "2023/24": {
+      "matches": 7215,
+      "train_matches": 7038,
+      "train_through": "2023-06-07",
+      "accuracy": 0.5787,
+      "log_loss": 0.9125,
+      "goals_mae": 1.0917
+    },
+    "2024/25": {
+      "matches": 7105,
+      "train_matches": 14253,
+      "train_through": "2024-06-02",
+      "accuracy": 0.584,
+      "log_loss": 0.9033,
+      "goals_mae": 1.0791
+    },
+    "2025/26": {
+      "matches": 7071,
+      "train_matches": 21358,
+      "train_through": "2025-06-01",
+      "accuracy": 0.5904,
+      "log_loss": 0.8956,
+      "goals_mae": 1.0596
+    },
+    "2026/27": {
+      "matches": 3552,
+      "train_matches": 28429,
+      "train_through": "2026-05-31",
+      "accuracy": 0.6039,
+      "log_loss": 0.8818,
+      "goals_mae": 1.0953
+    }
+  }
+}
