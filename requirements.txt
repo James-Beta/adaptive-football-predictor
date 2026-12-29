@@ -1,26 +1,7 @@
-# Data Manipulation & Math
-pandas
-numpy
-scipy
-
-# Timezones
-pytz>=2023.3
-
-# Web Scraping & Async I/O
-requests>=2.31.0
-httpx>=0.25.0
-beautifulsoup4>=4.12.0
-lxml>=4.9.0
-
-# File Formats (Required for saving/loading .parquet files)
-pyarrow>=14.0.0
-
-# Frontend App
-streamlit
-ipykernel
-plotly>=5.20.0
-
-# Machine Learning
-scikit-learn
-lightgbm
-joblib
+# Runtime dependencies for the Streamlit app only (used by Streamlit Community Cloud).
+# Pinned to the versions verified with app/streamlit_app.py on Python 3.14.
+# Pipeline / training dependencies live in requirements-pipeline.txt (local only).
+streamlit==1.62.0
+pandas==3.0.5
+plotly==6.9.0
+pyarrow==23.0.1

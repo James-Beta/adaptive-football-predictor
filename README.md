@@ -55,8 +55,15 @@ have `scikit-learn`/`joblib`.
 
 ```bat
 call C:\Users\HP\anaconda3\Scripts\activate.bat football_predictor
-pip install -r requirements.txt
+pip install -r requirements-pipeline.txt
 ```
+
+`requirements.txt` is intentionally limited to the Streamlit app's runtime
+dependencies (`streamlit`, `pandas`, `plotly`, `pyarrow`), pinned to versions
+verified on Python 3.14. Streamlit Community Cloud installs this file, so
+pipeline/training packages such as `lightgbm`, `scikit-learn` and `scipy` are
+kept out of it to avoid slowing or breaking cloud deploys. They live in the
+local-only `requirements-pipeline.txt`.
 
 Optional but recommended — real odds from The Odds API
 (https://the-odds-api.com, free tier = 500 credits/month):
