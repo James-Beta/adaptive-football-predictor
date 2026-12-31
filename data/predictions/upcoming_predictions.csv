@@ -1,5 +1,5 @@
-Date,HomeTeam,AwayTeam,Prob_Home_raw,Prob_Draw_raw,Prob_Away_raw,Prob_Home,Prob_Draw,Prob_Away,Predicted_Result,Expected_Home_Goals,Expected_Away_Goals,Expected_Total_Goals,Home_Has_History,Away_Has_History,Generated_At,Fixture_Source,Implied_Home,Implied_Draw,Implied_Away,Has_Odds
-2027-01-01 20:00:00+00:00,Leeds,Everton,0.416,0.319,0.263,0.417,0.319,0.263,H,0.72,0.88,1.61,True,True,2026-12-31T08:10:20+00:00,openfootball,0.5565862708719851,0.2789076118535735,0.21637216011539848,True
-2027-01-13 12:00:00+00:00,Freiburg,Hamburg,0.561,0.213,0.226,0.561,0.213,0.226,H,0.84,0.88,1.72,True,True,2026-12-31T08:10:20+00:00,openfootball,0.7024586051179127,0.21844281479169916,0.16088255573431395,True
-2027-01-13 12:00:00+00:00,Schalke 04,Werder Bremen,0.31,0.336,0.346,0.313,0.338,0.349,A,0.7,0.89,1.58,True,True,2026-12-31T08:10:20+00:00,openfootball,0.40310970342643243,0.28061735818801364,0.3943661971830986,True
-2027-01-13 12:00:00+00:00,Union Berlin,Paderborn,0.321,0.319,0.331,0.331,0.328,0.341,A,0.71,0.89,1.59,True,True,2026-12-31T08:10:20+00:00,openfootball,0.42437102152167316,0.274671375318815,0.3711558854718982,True
+Date,HomeTeam,AwayTeam,Prob_Home_raw,Prob_Draw_raw,Prob_Away_raw,Prob_Home,Prob_Draw,Prob_Away,Predicted_Result,Expected_Home_Goals,Expected_Away_Goals,Expected_Total_Goals,Home_Has_History,Away_Has_History,Generated_At,Fixture_Source
+2027-01-01 20:00:00+00:00,Leeds,Everton,0.512,0.25,0.238,0.527,0.263,0.21,H,1.29,1.15,2.44,True,True,2026-12-31T11:31:09+00:00,openfootball
+2027-01-13 12:00:00+00:00,Freiburg,Hamburg,0.648,0.208,0.144,0.649,0.203,0.148,H,1.62,1.37,2.99,True,True,2026-12-31T11:31:09+00:00,openfootball
+2027-01-13 12:00:00+00:00,Schalke 04,Werder Bremen,0.308,0.341,0.351,0.364,0.271,0.364,H,1.52,1.23,2.75,True,True,2026-12-31T11:31:09+00:00,openfootball
+2027-01-13 12:00:00+00:00,Union Berlin,Paderborn,0.351,0.361,0.288,0.391,0.271,0.338,H,1.55,1.32,2.87,True,True,2026-12-31T11:31:09+00:00,openfootball

@@ -18,19 +18,23 @@ The app has four views:
   fixtures with complete odds, plus a head-to-head radar chart comparing the
   two teams. Fixtures missing any odds are listed separately under
   "Odds pending" instead of being predicted.
-- **Classifier Performance** — out-of-sample accuracy, log loss and goal error
-  broken down by season, matchweek and league.
+- **Classifier Performance** — genuine 2026/27 weekly walk-forward accuracy,
+  log loss and goal error, with cumulative and rolling trends by league.
 
 ## How it works
 
 1. Historical results are collected from football-data.co.uk for the last
    several seasons.
-2. Rolling team-form features are calculated for each match. Betting odds are
-   converted to implied probabilities and used as model features.
-3. Three independent random-forest classifiers predict home win, draw and away
-   win. Two regressors estimate home and away goals.
-4. The model is retrained from scratch as new results arrive, validated on a
-   chronological holdout, then refit on all available history.
+2. Only pre-match information is used as model input: trailing rolling team
+   form and betting odds converted to implied probabilities. Post-match
+   statistics such as shots and cards are never model features.
+3. A multiclass LightGBM classifier predicts home win, draw and away win
+   probabilities, blended with the pre-match market odds. Two LightGBM
+   regressors estimate home and away goals.
+4. The 2026/27 season is simulated week by week: the model starts from
+   pre-season training only, predicts each week before results are known, then
+   updates incrementally with recency-weighted replay or periodically rebuilds
+   from recent history. The same state drives live predictions.
 5. Upcoming fixtures from football-data.co.uk, OpenFootball and The Odds API
    are merged, cleaned and scored.
 
@@ -39,7 +43,7 @@ it is shown as pending rather than fed zero-filled values to the model.
 
 ## Tech stack
 
-Python · pandas · scikit-learn · Streamlit · Plotly
+Python · pandas · LightGBM · scikit-learn · Streamlit · Plotly
 
 ## Run locally
 
