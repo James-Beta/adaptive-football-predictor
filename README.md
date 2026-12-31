@@ -1,15 +1,15 @@
 # Football Predictor
 
 Welcome to Football Predictor — a Streamlit app that estimates match outcomes
-and expected goals for Europe's top five leagues using recent team form and
-pre-match bookmaker odds.
+and expected goals using recent team form and pre-match bookmaker odds.
 
 **Live app:** https://adaptive-football-predictor.streamlit.app
 
 ## What you can explore
 
 - **Raw Fixtures** — upcoming matches and whether complete odds are available.
-- **Team Form (Metrics)** — each team's recent attacking and defensive numbers.
+- **Team Form (Metrics)** — each team's current form (including its latest
+  completed match) and recent match-by-match rolling numbers.
 - **Live Predictions** — win/draw/win probabilities and expected goals for
   matches with complete odds, plus a head-to-head comparison. Matches still
   waiting for odds are listed separately under "Odds pending".
@@ -28,6 +28,14 @@ pre-match bookmaker odds.
 Odds are never guessed: if a fixture lacks a complete 1X2 and totals market,
 it is shown as pending rather than fed zero-filled values to the model.
 
+## Coverage
+
+Live fixtures focus on Europe's top five leagues (Premier League, La Liga,
+Bundesliga, Serie A, Ligue 1), plus any other fixtures supplied with complete
+odds by the football-data.co.uk feed. Historical training and the 2026/27
+performance page cover the wider set of divisions in that feed (22 divisions
+this season).
+
 ## Tech stack
 
 Python · pandas · LightGBM · scikit-learn · Streamlit · Plotly
@@ -41,6 +49,5 @@ streamlit run app/streamlit_app.py
 
 ## Good to know
 
-- Coverage is limited to the top five European leagues and to fixtures where
-  bookmaker odds are available.
+- Predictions are only made where complete pre-match odds are available.
 - Predictions are statistical estimates, not betting advice.

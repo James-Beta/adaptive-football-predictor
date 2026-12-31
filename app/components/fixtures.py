@@ -37,19 +37,17 @@ def render_fixtures():
 
         if pd.notna(fetched):
             age_hours = (pd.Timestamp.now(tz='UTC') - fetched).total_seconds() / 3600
-            if age_hours >= 30:
-                # The scheduled run refreshes this every morning, so a much
-                # older stamp means it failed. Before, that failure was
-                # completely invisible in the app.
-                st.warning(
-                    f"Fixture data is {age_hours / 24:.1f} days old (last successful "
-                    f"fetch {stamp}). The daily pipeline may have failed — check "
-                    f"`logs/pipeline.log`."
+            st.caption(f"Fixtures last updated: {stamp} · {summary}")
+            if age_hours >= 72:
+                # The timestamp changes only when the fixture list/odds change;
+                # a long unchanged stretch is normal in quiet weeks. The real
+                # stale-data check is the kickoff-date warning below.
+                st.info(
+                    f"No fixture changes for {age_hours / 24:.1f} days. "
+                    "Check `logs/pipeline.log` if you expected new matches or odds."
                 )
-            else:
-                st.caption(f"Last successful fixture fetch: {stamp} · {summary}")
         else:
-            st.caption(f"Last successful fixture fetch: {stamp} · {summary}")
+            st.caption(f"Fixtures last updated: {stamp} · {summary}")
 
     # A freshly built file starts at the next kickoff (the pipeline trims from
     # the local start of day), so a kickoff before today means it is stale.

@@ -1,9 +1,10 @@
-# 1. Ignore Python Cache and Virtual Environments
+# 1. Python caches and local environments
 __pycache__/
+*.py[cod]
 venv/
 .env
 
-# 2. STRICTLY IGNORE THE BACKEND AI & SCRAPING CODE
+# 2. Backend AI/scraping code and local automation (not deployed)
 models/
 pipeline/
 utils/
@@ -11,21 +12,25 @@ config/
 checkpoints/
 run_pipeline.py
 run_live_predictions.py
+train_model.py
 simulate_backtest.py
 test.ipynb
 daily_run.bat
-train_model.py
-note.txt
 requirements-pipeline.txt
 
+# 3. Local-only workspace/reference files
+.vscode/
+Dashboards/
+notes.txt
+note.txt
 
-
-
-# 4. EXPLICITLY ALLOW THE FRONTEND & PROCESSED DATA
+# 4. Explicitly allow the frontend and committed data outputs
 !app/
 !data/
 !logs/
 
-# 5. RUNTIME DIAGNOSTICS (rotated; keep the repo small)
+# 5. Runtime diagnostics and local-only data (kept small/public-safe)
 logs/pipeline.log*
 logs/odds_api_usage.csv
+data/tracker/
+*.tmp

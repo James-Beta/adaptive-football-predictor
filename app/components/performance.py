@@ -322,16 +322,18 @@ def _render_freshness(meta: dict):
     if pd.isna(generated):
         return
     stamp = generated.strftime("%Y-%m-%d %H:%M UTC")
-    age_hours = (pd.Timestamp.now(tz="UTC") - generated).total_seconds() / 3600
-    if age_hours >= 30:
-        st.warning(
-            f"2026/27 performance data is {age_hours / 24:.1f} days old (last updated {stamp}). "
-            "The daily pipeline may have failed — check `logs/pipeline.log`."
-        )
-    else:
-        st.caption(
-            f"2026/27 genuine weekly walk-forward evaluation · updated {stamp} · "
-            "advances automatically after each completed week"
+    age_days = (pd.Timestamp.now(tz="UTC") - generated).total_seconds() / 86400
+    st.caption(
+        f"2026/27 genuine weekly walk-forward evaluation · updated {stamp} · "
+        "advances automatically after each completed week"
+    )
+    # The archive is intentionally unchanged between completed weeks, so only
+    # flag a long gap (well beyond the normal weekly cadence).
+    if age_days >= 10:
+        st.info(
+            f"No new completed week has been added for {age_days:.1f} days "
+            f"(last updated {stamp}). If the season is active, check "
+            "`logs/pipeline.log` to confirm the daily run is reaching the training step."
         )
 
 
