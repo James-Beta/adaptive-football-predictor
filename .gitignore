@@ -28,3 +28,4 @@ requirements-pipeline.txt
 
 # 5. RUNTIME DIAGNOSTICS (rotated; keep the repo small)
 logs/pipeline.log*
+logs/odds_api_usage.csv
